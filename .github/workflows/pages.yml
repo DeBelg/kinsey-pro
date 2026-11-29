@@ -1,0 +1,49 @@
+# Build, test and publish the site to GitHub Pages on every push to `site`.
+# Until a custom domain is set, it lives at https://debelg.github.io/kinsey-pro/
+# Custom domain later: set BASE_PATH to "/" and add the domain under Settings → Pages.
+name: Pages
+
+on:
+  push:
+    branches: [site]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+env:
+  BASE_PATH: /kinsey-pro/
+  # Keep search engines off the redesign while kinsey.pro is still the real site.
+  NOINDEX: "1"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npx vite build --base="$BASE_PATH"
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
