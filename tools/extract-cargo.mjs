@@ -25,7 +25,7 @@ const attrs = (tag) => Object.fromEntries([...tag.matchAll(/([a-z-]+)="([^"]*)"/
 
 export function resolveMedia(m) {
   if (!m) return null;
-  const base = { title: m.display_name, width: m.width, height: m.height };
+  const base = { hash: m.hash, title: m.display_name, width: m.width, height: m.height };
   if (m.is_url && m.url_type === 'vimeo') return { kind: 'vimeo', id: m.url_id, page: m.url, embed: vimeoEmbed(m), thumb: m.url_thumb, ...base };
   if (m.is_url && m.url_type === 'youtube') {
     const id = (m.url.match(/(?:embed\/|v=|youtu\.be\/)([\w-]{6,})/) || [])[1] || m.url_id;

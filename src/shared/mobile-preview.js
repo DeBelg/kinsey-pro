@@ -5,7 +5,7 @@
 //   unfold      the active row opens in place and shows its still, then its loop
 //   ambient     the active still becomes a soft, blurred light behind the list + a small lens
 // Loops (10-16 MB GIFs) only load after the row stays in focus for a while, never on Save-Data/2G/3G.
-import { el, stillFor, ratioOf, openPlayer, openImage } from './media.js';
+import { el, stillFor, ratioOf, openPlayer, openImage, asset } from './media.js';
 
 export const MODES = ['viewfinder', 'unfold', 'ambient'];
 
@@ -31,28 +31,39 @@ export function modeFrom(search) {
 }
 
 const open = (p) => (p.video ? openPlayer(p) : openImage(p));
-const loopUrl = (p) => (p.preview?.kind === 'gif' ? p.preview.src : null);
+// Phones only play our small MP4 loops (≈0.5–1.3 MB); never the 15 MB GIFs or a Vimeo frame.
+export const loopUrl = (p) => (p.preview?.loop ? asset(p.preview.loop) : null);
 
 function loadImg(url) {
   return new Promise((res, rej) => { const i = new Image(); i.decoding = 'async'; i.onload = () => res(url); i.onerror = rej; i.src = url; });
 }
 
-// One pending loop at a time; leaving the row cancels its download.
+function videoEl(cls) {
+  const v = el('video', { class: cls, muted: true, loop: true, playsinline: true, preload: 'none', 'aria-hidden': 'true' });
+  v.muted = true;
+  return v;
+}
+function stopVideo(v) {
+  v.classList.remove('show');
+  if (v.getAttribute('src')) { v.pause(); v.removeAttribute('src'); v.load(); }
+}
+function playInto(v, url, onShow) {
+  v.addEventListener('playing', () => { v.classList.add('show'); onShow?.(); }, { once: true });
+  v.src = url;
+  v.play().catch(() => {});
+}
+
+// One pending loop at a time, started only after the row has stayed in focus.
 function loopScheduler() {
-  let timer = 0, img = null;
-  const cancel = () => { clearTimeout(timer); if (img) { img.onload = img.onerror = null; img.src = ''; img = null; } };
+  let timer = 0;
+  const cancel = () => clearTimeout(timer);
   return {
     cancel,
     schedule(p, onReady, delay) {
       cancel();
       const url = loopUrl(p);
       if (!url || !loopAllowed(navigator.connection)) return;
-      timer = setTimeout(() => {
-        img = new Image();
-        img.onload = () => { img = null; onReady(url); };
-        img.onerror = () => { img = null; };
-        img.src = url;
-      }, delay ?? (stillFor(p) ? 1200 : 250));
+      timer = setTimeout(() => onReady(url), delay ?? (stillFor(p) ? 900 : 150));
     },
   };
 }
@@ -109,8 +120,8 @@ function markActive(row, prev) {
 function viewfinder() {
   const media = el('div', { class: 'vf-media' });
   const fade = crossfader(media);
-  const loopImg = el('img', { class: 'vf-loop', alt: '' });
-  media.append(loopImg);
+  const loopEl = videoEl('vf-loop');
+  media.append(loopEl);
   const num = el('span', { class: 'vf-num' }), title = el('span', { class: 'vf-title' }), kind = el('span', { class: 'vf-kind' });
   const card = el('button', { class: 'vf', type: 'button' }, [
     media, el('span', { class: 'vf-text' }, [el('span', { class: 'vf-line' }, [num, kind]), title]), el('span', { class: 'vf-play' }, 'Play'),
@@ -122,7 +133,7 @@ function viewfinder() {
   return (row, prev) => {
     markActive(row, prev);
     loops.cancel();
-    loopImg.classList.remove('show');
+    stopVideo(loopEl);
     if (!row) { card.classList.remove('on'); cur = null; return; }
     const p = cur = row._preview;
     num.textContent = row.querySelector('.ix-num')?.textContent || '';
@@ -132,7 +143,7 @@ function viewfinder() {
     card.classList.add('on');
     media.classList.toggle('empty', !stillFor(p));
     fade.show(stillFor(p));
-    loops.schedule(p, (url) => { if (cur === p) { loopImg.src = url; loopImg.classList.add('show'); media.classList.remove('empty'); } });
+    loops.schedule(p, (url) => { if (cur === p) playInto(loopEl, url, () => media.classList.remove('empty')); });
   };
 }
 
@@ -147,7 +158,7 @@ function unfold() {
     const still = stillFor(p);
     const frame = el('div', { class: `ix-frame${still ? '' : ' empty'}`, style: `aspect-ratio:${Math.max(ratioOf(p), 0.8).toFixed(3)}` }, [
       still ? el('img', { class: 'ix-still', alt: '', src: still, decoding: 'async' }) : null,
-      el('img', { class: 'ix-loop', alt: '' }),
+      videoEl('ix-loop'),
       el('span', { class: 'ix-tap' }, p.video ? 'Play' : 'View'),
     ]);
     slot.firstElementChild.append(frame);
@@ -155,6 +166,8 @@ function unfold() {
   };
   return (row, prev) => {
     loops.cancel();
+    const prevLoop = prev?.querySelector('.ix-loop');
+    if (prevLoop) stopVideo(prevLoop);
     // Rows above the new one close without animation and we scroll by the same amount,
     // so the list never jumps under the thumb (iOS Safari has no scroll anchoring).
     if (prev && row && prev.compareDocumentPosition(row) & Node.DOCUMENT_POSITION_FOLLOWING) {
@@ -172,9 +185,7 @@ function unfold() {
     const p = row._preview;
     loops.schedule(p, (url) => {
       if (!row.classList.contains('is-active')) return;
-      const l = slot.querySelector('.ix-loop');
-      l.src = url; l.classList.add('show');
-      slot.querySelector('.ix-frame').classList.remove('empty');
+      playInto(slot.querySelector('.ix-loop'), url, () => slot.querySelector('.ix-frame').classList.remove('empty'));
     });
   };
 }

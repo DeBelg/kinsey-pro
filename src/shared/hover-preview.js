@@ -4,7 +4,7 @@
 //   and cancels GIF downloads the cursor has already moved away from.
 // - Keeps inside the viewport (flips to the left of the cursor near the right edge).
 // - Follows scrolling, hides on click, ignores touch.
-import { el } from './media.js';
+import { el, loopVideo } from './media.js';
 
 // Box size for a given aspect ratio, scaled down to fit maxW x maxH.
 export function previewSize(ratio, { landscapeW = 380, portraitH = 420, maxW = Infinity, maxH = Infinity } = {}) {
@@ -28,12 +28,48 @@ export function placePreview({ x, y, w, h, vw, vh, gap = 28, margin = 16 }) {
 
 // clearOf(row) may return an element (e.g. the row's play button) the preview must not cover:
 // the preview then starts to the right of it.
-export function createHoverPreview({ still, loop, ratio, label, dwell = 180, clearOf = null }) {
+// Vimeo's player talks to the page with postMessage (JSON strings or objects).
+export function parseVimeoMessage(data) {
+  try {
+    const d = typeof data === 'string' ? JSON.parse(data) : data;
+    return d && typeof d === 'object' && typeof d.event === 'string' ? d : null;
+  } catch {
+    return null;
+  }
+}
+export function vimeoPlaying(d) {
+  if (!d) return false;
+  if (d.event === 'play' || d.event === 'playing') return true;
+  return (d.event === 'timeupdate' || d.event === 'playProgress') && (d.data?.seconds ?? 0) > 0.1;
+}
+
+// loop(p) returns { kind: 'vimeo', id } | { kind: 'video', src } | { kind: 'image', src } | null.
+export function createHoverPreview({ still, loop, ratio, label, dwell = 180, clearOf = null, vimeoUrl = (id) => id }) {
   const stillEl = el('img', { class: 'float-still', alt: '' });
-  const loopEl = el('img', { class: 'float-loop', alt: '' });
   const labelEl = el('span', { class: 'float-label' });
-  const root = el('div', { class: 'float', 'aria-hidden': 'true' }, [el('div', { class: 'float-media' }, [stillEl, loopEl]), labelEl]);
+  const mediaEl = el('div', { class: 'float-media' }, [stillEl]);
+  const root = el('div', { class: 'float', 'aria-hidden': 'true' }, [mediaEl, labelEl]);
   document.body.append(root);
+  let loopNode = null;
+  let vimeoGiveUp = 0;
+
+  // Drop whatever loop is showing: stops its download/playback.
+  function clearLoop() {
+    clearTimeout(vimeoGiveUp);
+    if (!loopNode) return;
+    if (loopNode.tagName === 'VIDEO') { loopNode.pause(); loopNode.removeAttribute('src'); loopNode.load(); }
+    loopNode.remove();
+    loopNode = null;
+  }
+
+  addEventListener('message', (e) => {
+    if (!loopNode || loopNode.tagName !== 'IFRAME' || e.source !== loopNode.contentWindow || e.origin !== 'https://player.vimeo.com') return;
+    const d = parseVimeoMessage(e.data);
+    if (d?.event === 'ready') {
+      for (const value of ['play', 'timeupdate']) loopNode.contentWindow.postMessage(JSON.stringify({ method: 'addEventListener', value }), 'https://player.vimeo.com');
+    }
+    if (vimeoPlaying(d)) { clearTimeout(vimeoGiveUp); root.classList.add('has-loop', 'ready'); root.classList.remove('loading'); }
+  });
 
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const loaded = new Set();          // urls known to be in the browser cache
@@ -80,15 +116,36 @@ export function createHoverPreview({ still, loop, ratio, label, dwell = 180, cle
     labelEl.textContent = label(p);
 
     const s = still(p), l = loop(p);
-    cancelLoops(l);
+    clearLoop();
+    cancelLoops(l?.kind === 'image' ? l.src : null);
     if (s) load(s).then(() => { if (t === token) setLayer(stillEl, s, t, 'ready'); }, () => {});
+    const failed = () => { if (t === token) { root.classList.remove('loading'); root.classList.add('failed'); if (!s) labelEl.textContent = `${label(p)} · preview unavailable`; } };
     if (l) {
+      const wait = l.kind === 'vimeo' ? Math.max(dwell, 450) : s ? dwell : 0; // films only after a real pause
       loopTimer = setTimeout(() => {
         if (t !== token) return;
         root.classList.add('loading');
-        load(l).then(() => { if (t === token) { root.classList.remove('loading'); setLayer(loopEl, l, t, 'has-loop'); root.classList.add('ready'); } },
-          () => { if (t === token) { root.classList.remove('loading'); root.classList.add('failed'); if (!s) labelEl.textContent = `${label(p)} · preview unavailable`; } });
-      }, s ? dwell : 0);
+        if (l.kind === 'image') {
+          load(l.src).then(() => {
+            if (t !== token) return;
+            root.classList.remove('loading');
+            loopNode = el('img', { class: 'float-loop', alt: '' });
+            mediaEl.append(loopNode);
+            setLayer(loopNode, l.src, t, 'has-loop');
+            root.classList.add('ready');
+          }, failed);
+        } else if (l.kind === 'video') {
+          loopNode = loopVideo(l.src, 'float-loop');
+          loopNode.addEventListener('playing', () => { if (t === token) { root.classList.remove('loading'); root.classList.add('has-loop', 'ready'); } }, { once: true });
+          loopNode.addEventListener('error', failed, { once: true });
+          mediaEl.append(loopNode);
+        } else if (l.kind === 'vimeo') {
+          loopNode = el('iframe', { class: 'float-loop', src: vimeoUrl(l.id), allow: 'autoplay; picture-in-picture', tabindex: '-1', title: '', referrerpolicy: 'strict-origin-when-cross-origin' });
+          mediaEl.append(loopNode);
+          // No "play" from Vimeo within 9 s: keep the still, drop the frame.
+          vimeoGiveUp = setTimeout(() => { if (t === token) { root.classList.remove('loading'); clearLoop(); } }, 9000);
+        }
+      }, wait);
     }
     if (!visible) { pos.x = cursor.x; pos.y = cursor.y; }   // appear at the cursor, no fly-in
     visible = true;
@@ -104,6 +161,7 @@ export function createHoverPreview({ still, loop, ratio, label, dwell = 180, cle
     row = null;
     root.classList.remove('on', 'loading');
     cancelLoops(null);
+    clearLoop();
   }
 
   function tick() {

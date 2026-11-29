@@ -4,7 +4,7 @@
 import '../shared/base.css';
 import './style.css';
 import { space } from '../shared/space.js';
-import { loadContent, card, el, openPlayer, openImage, stillFor, ratioOf, clock } from '../shared/media.js';
+import { loadContent, card, el, openPlayer, openImage, stillFor, ratioOf, clock, loopFor, vimeoBackground } from '../shared/media.js';
 import { createHoverPreview } from '../shared/hover-preview.js';
 import { mobilePreview, modeSwitch } from '../shared/mobile-preview.js';
 import { nav, about, cv, contact, section, chapters, reel, bySlug, scrollToHash } from '../shared/site.js';
@@ -26,7 +26,8 @@ const labelOf = (p) => [kindOf(p), clock(p.video?.duration)].filter(Boolean).joi
 // Floating preview that trails the cursor over the index list (see src/shared/hover-preview.js).
 const preview = createHoverPreview({
   still: stillFor,
-  loop: (p) => (p.preview?.kind === 'gif' ? p.preview.src : null),
+  loop: loopFor,            // the real film (Vimeo) or a small MP4 loop, never a 15 MB GIF
+  vimeoUrl: vimeoBackground,
   ratio: ratioOf,
   label: labelOf,
   clearOf: (row) => row.querySelector('.ix-play'), // never cover the play button
@@ -39,6 +40,14 @@ function playChip(p) {
   const chip = el('span', { class: `ix-play${p.video ? '' : ' is-view'}` }, [p.video ? clock(p.video.duration) || 'Play' : 'View']);
   if (p.video) chip.insertAdjacentHTML('afterbegin', PLAY);
   return chip;
+}
+
+// Photos keep their real shape: each tile grows in proportion to its aspect ratio (justified rows),
+// so nothing gets punched in (credits, a shark's bite, a 16:9 triptych stay whole).
+function gridCard(p) {
+  const c = card(p, { showTitle: false, sizes: '(max-width: 820px) 100vw, 50vw' });
+  c.style.setProperty('--r', ratioOf(p).toFixed(4));
+  return c;
 }
 
 let n = 0;
@@ -59,7 +68,7 @@ function index(projects) {
       row.addEventListener('keydown', (e) => e.key === 'Enter' && row.click());
       return row;
     })) : null,
-    stills.length ? el('div', { class: 'grid' }, stills.map((p) => card(p, { showTitle: false }))) : null,
+    stills.length ? el('div', { class: 'grid' }, stills.map(gridCard)) : null,
   ]);
 }
 

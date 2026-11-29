@@ -69,8 +69,61 @@ export function toProjects(layout) {
 
 // Left out of the new site on purpose; matched on the normalised title key.
 // 2026-11-29 mf: "Remove Vogue Cover" (Towa Bird Vogue cover film + its still).
-export const HIDE = [/^towa bird vogue cover story$/, /^vogue towa img/];
+// 2026-11-29 mf: commercial "lose reflection, it's just blank"; "commercial gifs are too low res and
+//   punched in" = the three 736x307 ezgif crops of the reel (the reel itself stays).
+export const HIDE = [/^towa bird vogue cover story$/, /^vogue towa img/, /^reflection$/, /^kinseyreel/];
 export const hidden = (p) => HIDE.some((re) => re.test(p.key));
+
+// Order changes (mf 2026-11-29). key = titleKey of the item; `to` = { section, chapter (index), index }.
+//  - Portraits lead with the trumpet player (from the Room Series).
+//  - Operation Rainbow should not end on the man's feet ("3"); move it into the middle.
+export const MOVES = [
+  { section: 'portraits', key: '625a7475v1', to: { section: 'portraits', chapter: 0, index: 0 } },
+  { section: 'documentary', key: '3', to: { section: 'documentary', chapter: 1, index: 4 } },
+];
+
+export function applyMoves(sections, moves = MOVES) {
+  for (const mv of moves) {
+    const from = sections.find((s) => s.slug === mv.section);
+    const to = sections.find((s) => s.slug === mv.to.section);
+    if (!from || !to?.chapters[mv.to.chapter]) continue;
+    for (const ch of from.chapters) {
+      const i = ch.projects.findIndex((p) => p.key === mv.key);
+      if (i < 0) continue;
+      const [p] = ch.projects.splice(i, 1);
+      to.chapters[mv.to.chapter].projects.splice(mv.to.index, 0, p);
+      break;
+    }
+  }
+  return sections;
+}
+
+// Loops on the site that have no film attached get the matching Vimeo film from anywhere in
+// Kinsey's Cargo media library (often uploaded but not placed), e.g. GXVE, Our Creative Nature.
+export function linkVideos(sections, vimeoByKey) {
+  let linked = 0;
+  const find = (key) => vimeoByKey.get(key) || [...vimeoByKey.entries()].find(([k]) => k.length >= 8 && key.length >= 8 && (k.startsWith(key) || key.startsWith(k)))?.[1];
+  for (const s of sections) {
+    for (const p of [...(s.projects || []), ...s.chapters.flatMap((c) => c.projects)]) {
+      if (p.video || !p.named) continue;
+      const v = find(p.key);
+      if (v) { p.video = { ...v }; linked++; }
+    }
+  }
+  return linked;
+}
+
+// Small MP4 loop + poster made from GIFs that have no film (tools/make-loops.mjs writes them).
+export function attachLoops(sections, exists = (f) => fs.existsSync(f)) {
+  for (const s of sections) {
+    for (const p of [...(s.projects || []), ...s.chapters.flatMap((c) => c.projects)]) {
+      const m = p.preview;
+      if (m?.kind !== 'gif' || !m.hash) continue;
+      if (exists(`public/loops/${m.hash}.mp4`)) m.loop = `loops/${m.hash}.mp4`;
+      if (exists(`public/loops/${m.hash}.jpg`)) m.poster = `loops/${m.hash}.jpg`;
+    }
+  }
+}
 
 // Film lengths from Vimeo oEmbed (public, no key). Best effort: a failed lookup just leaves no length.
 export async function addDurations(sections, fetchImpl = fetch) {
@@ -120,12 +173,17 @@ function loadPage(slug, offline) {
 async function main() {
   const offline = process.argv.includes('--offline');
   const out = { source: 'https://kinsey.pro', builtAt: new Date().toISOString(), sections: [], pages: {} };
+  const vimeoByKey = new Map();
   for (const s of SECTIONS) {
     const pages = await loadPage(s.slug, offline);
+    for (const pg of pages) for (const m of [...pg.layout.map((b) => b.media), ...(pg.unusedMedia || [])]) if (m?.kind === 'vimeo') vimeoByKey.set(titleKey(m.title), m);
     const page = pages.find((p) => p.slug === s.slug);
     if (!page) { console.warn(`missing ${s.slug}`); continue; }
     out.sections.push({ ...s, text: page.text, projects: toProjects(page.layout), chapters: toChapters(page.sequence) });
   }
+  console.log('films linked to loops:', linkVideos(out.sections, vimeoByKey));
+  applyMoves(out.sections);
+  attachLoops(out.sections);
   for (const slug of TEXT_PAGES) {
     const pages = await loadPage(slug === 'contact' ? 'bio' : slug, offline);
     const page = pages.find((p) => p.slug === slug);

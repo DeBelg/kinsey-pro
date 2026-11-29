@@ -1,9 +1,12 @@
-// Render Kinsey's media straight from his existing hosts (freight.cargo.site, Vimeo, YouTube).
-// Heavy GIFs (10-15 MB each) are never loaded up front: cards show a light still and
-// swap in the GIF when hovered or when the card sits in view.
+// Render Kinsey's media from his existing hosts (freight.cargo.site, Vimeo, YouTube), plus small
+// MP4 loops + posters made from GIFs that have no film (public/loops, see tools/make-loops.mjs).
+// Heavy GIFs (10–15 MB each) are never loaded up front.
+
+const BASE = typeof import.meta.env !== 'undefined' ? import.meta.env.BASE_URL : '/';
+export const asset = (path) => `${BASE}${path}`;
 
 export async function loadContent() {
-  const res = await fetch(`${import.meta.env.BASE_URL}content.json`);
+  const res = await fetch(asset('content.json'));
   return res.json();
 }
 
@@ -23,12 +26,36 @@ export function stillFor(p) {
   // hqdefault is 4:3 with black bars; maxresdefault is the clean 16:9 frame.
   if (p.video?.kind === 'youtube') return p.video.id ? `https://i.ytimg.com/vi/${p.video.id}/maxresdefault.jpg` : p.video.thumb;
   if (p.video?.kind === 'video') return p.video.poster;
+  if (p.preview?.poster) return asset(p.preview.poster);
   return null;
 }
 
+// The film's own shape when there is a film (a square GIF must not crop a 16:9 film), else the preview's.
 export function ratioOf(p) {
-  const m = p.preview || p.video || {};
+  const v = p.video, m = p.preview || {};
+  if (v?.kind === 'vimeo' && v.width > 300 && v.height) return v.width / v.height;
   return m.width && m.height && m.width > 300 ? m.width / m.height : 16 / 9;
+}
+
+// What moves in a preview: the real film (Vimeo, muted background mode), else our small MP4 loop,
+// else the original GIF.
+export function loopFor(p) {
+  if (p.video?.kind === 'vimeo' && p.video.id) return { kind: 'vimeo', id: p.video.id };
+  if (p.preview?.loop) return { kind: 'video', src: asset(p.preview.loop) };
+  if (p.preview?.kind === 'gif') return { kind: 'image', src: p.preview.src };
+  return null;
+}
+
+export const vimeoBackground = (id) =>
+  `https://player.vimeo.com/video/${id}?background=1&muted=1&autoplay=1&loop=1&autopause=0&dnt=1&quality=720p&api=1`;
+
+// Responsive sizes for Cargo images (freight resizes on the fly), capped at the original width.
+export function srcsetFor(m, widths = [640, 1000, 1600, 2400]) {
+  if (m?.kind !== 'image' || !/\/w\/\d+\//.test(m.src || '')) return null;
+  const max = m.width || 2000;
+  const ws = widths.filter((w) => w <= max * 1.05);
+  if (!ws.length) ws.push(Math.min(widths[0], max));
+  return ws.map((w) => `${m.src.replace(/\/w\/\d+\//, `/w/${w}/`)} ${w}w`).join(', ');
 }
 
 export function playerUrl(v) {
@@ -51,32 +78,46 @@ function el(tag, attrs = {}, children = []) {
 }
 export { el };
 
-// A project card: still image, GIF on hover/in view, click opens the player or the full image.
-export function card(p, { showTitle = true, eager = false } = {}) {
+export function loopVideo(src, cls = '') {
+  const v = el('video', { class: cls, muted: true, loop: true, playsinline: true, autoplay: true, preload: 'auto', 'aria-hidden': 'true' });
+  v.muted = true; // the attribute alone is not enough for autoplay in every browser
+  v.src = src;
+  return v;
+}
+
+// A card: sharp still (responsive), loop on hover/in view, click opens the player or the full image.
+export function card(p, { showTitle = true, eager = false, sizes = '(max-width: 820px) 50vw, 33vw' } = {}) {
   const still = stillFor(p);
-  const gif = p.preview?.kind === 'gif' ? p.preview.src : null;
-  const img = still ? el('img', { alt: p.named ? p.title : 'Photograph by Kinsey', loading: eager ? 'eager' : 'lazy', decoding: 'async', src: still }) : null;
+  const srcset = srcsetFor(p.preview);
+  const img = still ? el('img', { alt: p.named ? p.title : 'Photograph by Kinsey', loading: eager ? 'eager' : 'lazy', decoding: 'async', src: still, srcset, sizes: srcset ? sizes : null }) : null;
   const frame = el('div', { class: 'card-frame', style: `aspect-ratio:${ratioOf(p).toFixed(4)}` }, [img]);
-  if (!still && gif) frame.classList.add('needs-gif');
+  const loop = p.video ? null : loopFor(p);
+  if (!still && loop) frame.classList.add('needs-gif');
 
   const node = el('figure', { class: `card${p.video ? ' has-video' : ''}${p.named ? ' named' : ' still'}`, tabindex: 0, 'data-key': p.key }, [
     frame,
     showTitle && p.named ? el('figcaption', {}, [el('span', { class: 'card-title' }, p.title), p.video ? el('span', { class: 'card-play' }, 'Play') : null]) : null,
   ]);
 
-  if (gif) {
-    const loadGif = () => {
-      if (frame.dataset.gif) return;
-      frame.dataset.gif = '1';
-      const g = new Image();
-      g.decoding = 'async';
-      g.alt = p.named ? p.title : '';
-      g.onload = () => { g.className = 'card-gif'; frame.append(g); requestAnimationFrame(() => g.classList.add('on')); };
-      g.src = gif;
+  if (loop) {
+    const start = () => {
+      if (frame.dataset.loop) return;
+      frame.dataset.loop = '1';
+      if (loop.kind === 'video') {
+        const v = loopVideo(loop.src, 'card-gif');
+        v.addEventListener('playing', () => v.classList.add('on'), { once: true });
+        frame.append(v);
+      } else {
+        const g = new Image();
+        g.decoding = 'async';
+        g.alt = '';
+        g.onload = () => { g.className = 'card-gif'; frame.append(g); requestAnimationFrame(() => g.classList.add('on')); };
+        g.src = loop.src;
+      }
     };
-    node.addEventListener('pointerenter', loadGif);
-    node.addEventListener('focus', loadGif);
-    if (!still) inView(node, loadGif);
+    node.addEventListener('pointerenter', start);
+    node.addEventListener('focus', start);
+    if (!still) inView(node, start);
   }
 
   const open = () => (p.video ? openPlayer(p) : openImage(p));
@@ -132,5 +173,10 @@ export function openPlayer(p) {
 export function openImage(p) {
   const m = p.preview;
   if (!m) return;
-  show(el('img', { src: m.src, alt: p.named ? p.title : 'Photograph by Kinsey', class: 'lightbox-img' }), p.named ? p.title : '');
+  const alt = p.named ? p.title : 'Photograph by Kinsey';
+  // Loops open as the small MP4 (not the 15 MB GIF); photos at full size.
+  const content = m.loop
+    ? Object.assign(loopVideo(asset(m.loop), 'lightbox-img'), { poster: m.poster ? asset(m.poster) : '' })
+    : el('img', { src: m.src, srcset: srcsetFor(m), sizes: '92vw', alt, class: 'lightbox-img' });
+  show(content, p.named ? p.title : '');
 }
