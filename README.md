@@ -28,7 +28,7 @@ npm install
 npm test          # vitest
 npm run content   # refresh public/content.json from kinsey.pro
 npm run dev       # opens http://127.0.0.1:5179/samples/orbit/
-npm run dev -- --host 0.0.0.0   # reachable from a phone on the same Wi-Fi
+npm run build     # static site in dist/; phone checks go via a VPS test site, not the local network
 ```
 
 ## Licence
