@@ -2,7 +2,9 @@
 
 A redesign of the portfolio of Kinsey, a cinematographer and photographer, built around his existing media.
 
-**Status:** the Orbit direction is chosen. Aura and Nebula are kept for reference. Content is pulled live from his current Cargo site. Not deployed.
+**Status:** the Orbit direction is chosen. Aura and Nebula are kept for reference. Content is pulled live from his current Cargo site.
+
+**Live:** https://debelg.github.io/kinsey-pro/ (Orbit: [/samples/orbit/](https://debelg.github.io/kinsey-pro/samples/orbit/)). Every push to `site` runs the tests, builds and publishes through `.github/workflows/pages.yml`. Search engines are kept out (`NOINDEX`) while kinsey.pro is still the real site. For a custom domain later, set `BASE_PATH: /` in the workflow, add the domain under Settings → Pages, and point DNS at GitHub Pages.
 
 ## Orbit
 
