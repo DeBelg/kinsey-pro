@@ -1,0 +1,40 @@
+Kinsey portfolio website: design and code licence
+
+Copyright (c) 2026 Mf (https://github.com/DeBelg). All rights reserved.
+
+1. Ownership
+   The website design and all source code in this repository (together "the Work")
+   are the property of Mf. "Design" covers the layout, visual identity, colour
+   palettes, typography choices, motion and interaction design. That includes the
+   "Orbit", "Aura" and "Nebula" directions, the cursor aura and space background,
+   the desktop hover preview and the phone preview variations (viewfinder,
+   unfold, ambient).
+
+2. Licence to Kinsey
+   Kinsey, the cinematographer and photographer at kinsey.pro and the person this
+   website was made for, is granted a perpetual, worldwide, royalty-free,
+   non-exclusive, non-transferable licence to use, host, publish and modify the
+   Work for his own personal and professional website and portfolio.
+   This licence does not include the right to sell, sublicense or redistribute the
+   Work, or anything derived from it, as a template, theme or product for others.
+
+3. Everyone else
+   The source is published so it can be viewed. Publishing it grants no licence.
+   No other use, copying, modification or distribution is permitted without
+   written permission from Mf.
+
+4. Content not covered
+   Photographs, films, GIFs, text, the CV and all other content by or about
+   Kinsey remain the property of Kinsey or their respective rights holders and
+   are not licensed by this file. That includes all media loaded from kinsey.pro,
+   freight.cargo.site, Vimeo and YouTube, and the text in public/content.json,
+   RESUME.md and research/.
+
+5. Third-party components
+   npm packages (Vite, Vitest) and Google Fonts (Cormorant Garamond, EB Garamond,
+   SIL Open Font Licence) remain under their own licences.
+
+6. No warranty
+   The Work is provided "as is", without warranty of any kind. In no event shall
+   the copyright holder be liable for any claim, damages or other liability
+   arising from the Work or its use.

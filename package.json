@@ -1,0 +1,17 @@
+{
+  "name": "kinsey-revamp",
+  "private": true,
+  "license": "SEE LICENSE IN LICENSE",
+  "author": "Mf (https://github.com/DeBelg)",
+  "type": "module",
+  "scripts": {
+    "content": "node tools/build-content.mjs",
+    "dev": "vite --host 127.0.0.1 --port 5179 --open /samples/orbit/",
+    "build": "vite build",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "vite": "^6.4.0",
+    "vitest": "^3.2.0"
+  }
+}
