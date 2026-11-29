@@ -11,7 +11,7 @@ export function nav({ samples = true } = {}) {
   return el('header', { class: 'site-nav' }, [
     el('a', { class: 'brand', href: '#top' }, 'Kinsey'),
     el('nav', {}, NAV.map(([id, label]) => el('a', { href: `#${id}` }, label))),
-    samples ? el('a', { class: 'switch', href: '/' }, 'samples') : null,
+    samples ? el('a', { class: 'switch', href: import.meta.env.BASE_URL }, 'samples') : null,
   ]);
 }
 
