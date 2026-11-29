@@ -4,7 +4,7 @@ A redesign of the portfolio of Kinsey, a cinematographer and photographer, built
 
 **Status:** the site is the Orbit design (the Aura and Nebula samples were removed on 2026-11-29 and are still in git history). Content is pulled live from his current Cargo site.
 
-**Live:** https://debelg.github.io/kinsey-pro/ (old `/samples/orbit/` links redirect to the root). Every push to `site` runs the tests, builds and publishes through `.github/workflows/pages.yml`. Search engines are kept out (`NOINDEX`) while kinsey.pro is still the real site. For a custom domain later, set `BASE_PATH: /` in the workflow, add the domain under Settings → Pages, and point DNS at GitHub Pages.
+**Live:** https://kinsey.pro (GitHub Pages, custom domain since 2026-11-29). Every push to `site` runs the tests, builds and publishes through `.github/workflows/pages.yml`. DNS moved from Cargo to Namecheap BasicDNS with `tools/dns/namecheap.mjs`: web points at GitHub Pages, and Private Email (MX, SPF, `mail` CNAME) and the Google verification TXT were kept. Backups of the old settings are in `~/.kinsey-dns-backups/`.
 
 ## Orbit
 

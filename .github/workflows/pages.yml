@@ -1,6 +1,5 @@
 # Build, test and publish the site to GitHub Pages on every push to `site`.
-# Until a custom domain is set, it lives at https://debelg.github.io/kinsey-pro/
-# Custom domain later: set BASE_PATH to "/" and add the domain under Settings → Pages.
+# Live at https://kinsey.pro (custom domain since 2026-11-29; DNS on Namecheap, see tools/dns/).
 name: Pages
 
 on:
@@ -18,9 +17,9 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  BASE_PATH: /kinsey-pro/
-  # Keep search engines off the redesign while kinsey.pro is still the real site.
-  NOINDEX: "1"
+  BASE_PATH: /
+  # The site is kinsey.pro now, so search engines are welcome (set NOINDEX: "1" to hide it again).
+  NOINDEX: "0"
 
 jobs:
   build:

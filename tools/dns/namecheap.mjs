@@ -100,10 +100,13 @@ async function apply() {
   try { before.push(await call('namecheap.domains.dns.getHosts', { SLD, TLD })); } catch { /* not on Namecheap DNS yet */ }
   fs.writeFileSync(backup, before.join('\n'), { mode: 0o600 });
   console.log(`backup: ${backup}`);
-  await call('namecheap.domains.dns.setHosts', { SLD, TLD, ...hostParams(RECORDS) });
-  console.log(`set ${RECORDS.length} host records`);
+  // Namecheap only stores host records for domains on its own DNS (error 2030288 otherwise),
+  // so switch nameservers first and write the full record set right after. Resolvers keep serving
+  // the old (Cargo) answers until the NS change propagates, so the seconds in between are not visible.
   await call('namecheap.domains.dns.setDefault', { SLD, TLD });
   console.log('nameservers switched to Namecheap BasicDNS');
+  await call('namecheap.domains.dns.setHosts', { SLD, TLD, ...hostParams(RECORDS) });
+  console.log(`set ${RECORDS.length} host records`);
   await check();
 }
 
