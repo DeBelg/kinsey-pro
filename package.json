@@ -6,7 +6,7 @@
   "type": "module",
   "scripts": {
     "content": "node tools/build-content.mjs",
-    "dev": "vite --host 127.0.0.1 --port 5179 --open /samples/orbit/",
+    "dev": "vite --host 127.0.0.1 --port 5179 --open",
     "build": "vite build",
     "test": "vitest run"
   },

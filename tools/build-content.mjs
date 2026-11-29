@@ -64,7 +64,28 @@ export function toProjects(layout) {
   }
   // Untitled stills (camera filenames like 625A6529er, IMG 1234) are photos, not named projects.
   for (const p of projects) p.named = !!p.video || (p.preview?.kind === 'gif' && !/kinseyreel|ezgif/i.test(p.key));
-  return projects;
+  return projects.filter((p) => !hidden(p));
+}
+
+// Left out of the new site on purpose; matched on the normalised title key.
+// 2026-11-29 mf: "Remove Vogue Cover" (Towa Bird Vogue cover film + its still).
+export const HIDE = [/^towa bird vogue cover story$/, /^vogue towa img/];
+export const hidden = (p) => HIDE.some((re) => re.test(p.key));
+
+// Film lengths from Vimeo oEmbed (public, no key). Best effort: a failed lookup just leaves no length.
+export async function addDurations(sections, fetchImpl = fetch) {
+  const videos = sections.flatMap((s) => [...(s.projects || []), ...s.chapters.flatMap((c) => c.projects)]).map((p) => p.video).filter((v) => v?.kind === 'vimeo' && v.id);
+  const byId = new Map();
+  for (const v of videos) byId.set(v.id, [...(byId.get(v.id) || []), v]);
+  await Promise.all([...byId.keys()].map(async (id) => {
+    try {
+      const res = await fetchImpl(`https://vimeo.com/api/oembed.json?url=${encodeURIComponent(`https://vimeo.com/${id}`)}`, { signal: AbortSignal.timeout(10000) });
+      if (!res.ok) return;
+      const { duration } = await res.json();
+      if (Number.isFinite(duration) && duration > 0) for (const v of byId.get(id)) v.duration = duration;
+    } catch { /* leave it without a length */ }
+  }));
+  return byId.size;
 }
 
 // Group a page sequence into chapters: a text block that follows media opens a new chapter.
@@ -111,6 +132,7 @@ async function main() {
     if (page) out.pages[slug] = { text: page.text, media: page.layout.map((b) => b.media).filter(Boolean) };
   }
   fs.mkdirSync('public', { recursive: true });
+  if (!offline) console.log('film lengths looked up for', await addDurations(out.sections), 'Vimeo ids');
   fs.writeFileSync('public/content.json', JSON.stringify(out, null, 1));
   for (const s of out.sections) console.log(`${s.slug}\t${s.projects.length} projects`);
   console.log('pages', Object.keys(out.pages).join(', '));

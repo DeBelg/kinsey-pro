@@ -10,6 +10,13 @@ export async function loadContent() {
 // Width-only size keeps the film's own aspect ratio ("_1280x720" crops vertical films to 16:9).
 export const vimeoThumb = (u, w = 960) => (u ? u.replace(/-d_\d+(x\d+)?/, `-d_${w}`).replace(/\?region=\w+/, '') : null);
 
+// 75 -> "1:15", 2664 -> "44:24", 3725 -> "1:02:05"; nothing for missing/zero.
+export function clock(s) {
+  if (!Number.isFinite(s) || s <= 0) return '';
+  const t = Math.round(s), h = Math.floor(t / 3600), m = Math.floor((t % 3600) / 60), sec = String(t % 60).padStart(2, '0');
+  return h ? `${h}:${String(m).padStart(2, '0')}:${sec}` : `${m}:${sec}`;
+}
+
 export function stillFor(p) {
   if (p.preview?.kind === 'image') return p.preview.srcSmall;
   if (p.video?.kind === 'vimeo') return vimeoThumb(p.video.thumb);

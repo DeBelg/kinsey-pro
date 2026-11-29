@@ -2,41 +2,18 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Kinsey · three samples</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#121314" />
+  <title>Kinsey · Cinematographer, Photographer, Lighting Director</title>
+  <meta name="description" content="Kinsey: cinematographer, photographer and lighting director based in Berlin, working across Europe and worldwide." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&family=EB+Garamond:ital@1&display=swap" rel="stylesheet" />
-  <style>
-    .chooser { position: relative; z-index: 2; min-height: 100vh; display: grid; align-content: center; gap: 3rem; padding: 6vh var(--pad); }
-    .chooser h1 { font: 400 clamp(2.5rem, 6vw, 4.5rem)/1 var(--serif); margin: 0; }
-    .chooser h1 em { color: var(--accent); }
-    .chooser > p { color: var(--muted); max-width: 60ch; margin: -1.5rem 0 0; }
-    .opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; }
-    .opt { display: block; text-decoration: none; padding: 1.6rem; border: 1px solid var(--line); border-radius: 14px; background: rgba(26, 25, 23, 0.55); backdrop-filter: blur(6px); transition: border-color 0.4s, box-shadow 0.4s, transform 0.4s; }
-    .opt:hover { border-color: rgba(242, 226, 160, 0.35); box-shadow: 0 0 60px -15px rgba(242, 226, 160, 0.25); transform: translateY(-2px); }
-    .opt b { display: block; font: 400 2rem/1.1 var(--serif); margin-bottom: 0.6rem; }
-    .opt span { color: var(--muted); font-size: 0.92rem; }
-    .sw { display: flex; gap: 6px; margin: 0 0 1.2rem; }
-    .sw i { width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--line); }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet" />
 </head>
 <body>
   <canvas class="space" aria-hidden="true"></canvas>
   <div class="grain" aria-hidden="true"></div>
-  <main class="chooser">
-    <h1>kinsey.pro, <em>three</em> directions</h1>
-    <p>Same content and media, pulled live from his Cargo site. Matte black, a soft pastel-yellow aura under the cursor, a quiet space backdrop. Move the mouse around.</p>
-    <div class="opts">
-      <a class="opt" href="samples/aura/"><div class="sw"><i style="background:#141311"></i><i style="background:#f2e2a0"></i><i style="background:#e9d9c4"></i></div><b>1 · Aura</b><span>Warm matte black and butter yellow. Big serif, editorial masonry, the glow lights the work under the cursor.</span></a>
-      <a class="opt" href="samples/nebula/"><div class="sw"><i style="background:#121214"></i><i style="background:#c4bae6"></i><i style="background:#f0c8b4"></i><i style="background:#f4e4a8"></i></div><b>2 · Nebula</b><span>Lavender, peach and sage haze drifting behind the yellow aura. Work runs in horizontal film strips.</span></a>
-      <a class="opt" href="samples/orbit/"><div class="sw"><i style="background:#121314"></i><i style="background:#bfe3d4"></i><i style="background:#bcd3ee"></i><i style="background:#f2e4aa"></i></div><b>3 · Orbit</b><span>Graphite with mint and sky dust that joins into faint constellations. Films as an index list with a floating preview.</span></a>
-    </div>
-  </main>
-  <script type="module">
-    import './src/shared/base.css';
-    import { space } from './src/shared/space.js';
-    space(document.querySelector('.space'), { stars: 200, starColors: ['#ece6d6', '#c4bae6', '#bfe3d4', '#f2e2a0'], glowAlpha: 0.15 });
-  </script>
+  <div id="app"></div>
+  <script type="module" src="/src/orbit/main.js"></script>
 </body>
 </html>

@@ -1,6 +1,6 @@
 {
  "source": "https://kinsey.pro",
- "builtAt": "2026-11-29T07:53:07.005Z",
+ "builtAt": "2026-11-29T08:55:35.521Z",
  "sections": [
   {
    "slug": "main-scroll",
@@ -18,7 +18,8 @@
       "thumb": "https://i.vimeocdn.com/video/1966552313-3e5923f98bcfabf71949aa45ce5eec941b9af81ce636b21584b3be2135278500-d_200x150?region=us",
       "title": "LAUFEY Hilton Honors TV Commercial",
       "width": 1920,
-      "height": 1080
+      "height": 1080,
+      "duration": 30
      },
      "preview": {
       "kind": "gif",
@@ -42,7 +43,8 @@
       "thumb": "https://i.vimeocdn.com/video/1481557120-a0bf761886e91690dbcbaa387bb298c05e010beaafa8a60a6d4278c880e877b0-d_200x150?region=us",
       "title": "GXVE  Campaign (feat. Gwen Stefani)",
       "width": 1920,
-      "height": 1920
+      "height": 1920,
+      "duration": 15
      },
      "preview": {
       "kind": "gif",
@@ -66,7 +68,8 @@
       "thumb": "https://i.vimeocdn.com/video/2166744207-e521356b646fe998623f45f9bdb5cdc53569e3c125b281b3777073e458c2d0ef-d_200x150?region=us",
       "title": "AMYL AND THE SNIFFERS Vogue Portugal Cover Story",
       "width": 1920,
-      "height": 1080
+      "height": 1080,
+      "duration": 59
      },
      "preview": {
       "kind": "gif",
@@ -105,7 +108,8 @@
       "thumb": "https://i.vimeocdn.com/video/2152024957-fdae2711d0d4e18c4e7fa4cfe5c8b11460249013ce7230d04e0c2263cd74b30c-d_200x150?region=us",
       "title": "Kora Organics Campaign",
       "width": 1920,
-      "height": 1080
+      "height": 1080,
+      "duration": 16
      },
      "preview": {
       "kind": "gif",
@@ -115,38 +119,6 @@
       "width": 739,
       "height": 415
      },
-     "stills": [],
-     "named": true
-    },
-    {
-     "key": "vogue towa img",
-     "title": "Vogue Towa IMG 0342",
-     "video": null,
-     "preview": {
-      "kind": "image",
-      "src": "https://freight.cargo.site/w/2000/q/85/i/J3102197794226412956744665309696/Vogue_Towa_IMG_0342.jpg",
-      "srcSmall": "https://freight.cargo.site/w/800/q/85/i/J3102197794226412956744665309696/Vogue_Towa_IMG_0342.jpg",
-      "title": "Vogue_Towa_IMG_0342.jpg",
-      "width": 673,
-      "height": 907
-     },
-     "stills": [],
-     "named": false
-    },
-    {
-     "key": "towa bird vogue cover story",
-     "title": "TOWA BIRD Vogue Cover Story",
-     "video": {
-      "kind": "vimeo",
-      "id": "1201797058",
-      "page": "https://vimeo.com/1201797058?fl=pl&fe=sh",
-      "embed": "https://player.vimeo.com/video/1201797058",
-      "thumb": "https://i.vimeocdn.com/video/2169220901-5491fbcb5beb0780c6b42199d1c44821c6c5ccb7c2afbac0f9703593a0656e39-d_200x150?region=us",
-      "title": "TOWA BIRD Vogue Cover Story",
-      "width": 1920,
-      "height": 3413
-     },
-     "preview": null,
      "stills": [],
      "named": true
     },
@@ -161,7 +133,8 @@
       "thumb": "https://i.vimeocdn.com/video/1913169473-327d143008d9fb13c2936917f744986319299ea0fb6685ae0750aa4ee862c77f-d_200x150?region=us",
       "title": "About - Face (feat. Halsey) Campaign",
       "width": 1920,
-      "height": 1080
+      "height": 1080,
+      "duration": 60
      },
      "preview": {
       "kind": "gif",
@@ -185,7 +158,8 @@
       "thumb": "https://i.vimeocdn.com/video/1913112069-21a5dcee2a20e493fc55f7cec5093890df824ac9fc7b5ba1fea2a3f86b8ceb9e-d_200x150?region=us",
       "title": "Our Creative Nature (feat. Carmen Solomons)",
       "width": 1920,
-      "height": 1080
+      "height": 1080,
+      "duration": 31
      },
      "preview": {
       "kind": "gif",
@@ -209,7 +183,8 @@
       "thumb": "https://i.vimeocdn.com/video/2169223678-e2b5791e58b4bb2d5e94dc100f4e7aaaaac097a5b156c02f26ffdaf2a33f4f04-d_200x150?region=us",
       "title": "Gwen Stefani feat Blake Shelton “Purple Irises”",
       "width": 1920,
-      "height": 1080
+      "height": 1080,
+      "duration": 36
      },
      "preview": {
       "kind": "gif",
@@ -233,7 +208,8 @@
       "thumb": "https://i.vimeocdn.com/video/2169238950-bfdbcb513300dd3303cb16cb5ae6c2e7d00f156b8fbe65d09a95881c91c9614c-d_200x150?region=us",
       "title": "Urban Decay “Starstruck” Campagin",
       "width": 1920,
-      "height": 1080
+      "height": 1080,
+      "duration": 31
      },
      "preview": {
       "kind": "gif",
@@ -257,7 +233,8 @@
       "thumb": "https://i.vimeocdn.com/video/1118801754-9c424d99058ed264cfe3d2552bea8305ede5bf096c92b90ecc29ba7e0085906d-d_200x150?region=us",
       "title": "Kinsey Reel",
       "width": 1920,
-      "height": 1080
+      "height": 1080,
+      "duration": 75
      },
      "preview": null,
      "stills": [],
@@ -280,7 +257,8 @@
         "thumb": "https://i.vimeocdn.com/video/1966552313-3e5923f98bcfabf71949aa45ce5eec941b9af81ce636b21584b3be2135278500-d_200x150?region=us",
         "title": "LAUFEY Hilton Honors TV Commercial",
         "width": 1920,
-        "height": 1080
+        "height": 1080,
+        "duration": 30
        },
        "preview": {
         "kind": "gif",
@@ -304,7 +282,8 @@
         "thumb": "https://i.vimeocdn.com/video/1481557120-a0bf761886e91690dbcbaa387bb298c05e010beaafa8a60a6d4278c880e877b0-d_200x150?region=us",
         "title": "GXVE  Campaign (feat. Gwen Stefani)",
         "width": 1920,
-        "height": 1920
+        "height": 1920,
+        "duration": 15
        },
        "preview": {
         "kind": "gif",
@@ -328,7 +307,8 @@
         "thumb": "https://i.vimeocdn.com/video/2166744207-e521356b646fe998623f45f9bdb5cdc53569e3c125b281b3777073e458c2d0ef-d_200x150?region=us",
         "title": "AMYL AND THE SNIFFERS Vogue Portugal Cover Story",
         "width": 1920,
-        "height": 1080
+        "height": 1080,
+        "duration": 59
        },
        "preview": {
         "kind": "gif",
@@ -367,7 +347,8 @@
         "thumb": "https://i.vimeocdn.com/video/2152024957-fdae2711d0d4e18c4e7fa4cfe5c8b11460249013ce7230d04e0c2263cd74b30c-d_200x150?region=us",
         "title": "Kora Organics Campaign",
         "width": 1920,
-        "height": 1080
+        "height": 1080,
+        "duration": 16
        },
        "preview": {
         "kind": "gif",
@@ -377,38 +358,6 @@
         "width": 739,
         "height": 415
        },
-       "stills": [],
-       "named": true
-      },
-      {
-       "key": "vogue towa img",
-       "title": "Vogue Towa IMG 0342",
-       "video": null,
-       "preview": {
-        "kind": "image",
-        "src": "https://freight.cargo.site/w/2000/q/85/i/J3102197794226412956744665309696/Vogue_Towa_IMG_0342.jpg",
-        "srcSmall": "https://freight.cargo.site/w/800/q/85/i/J3102197794226412956744665309696/Vogue_Towa_IMG_0342.jpg",
-        "title": "Vogue_Towa_IMG_0342.jpg",
-        "width": 673,
-        "height": 907
-       },
-       "stills": [],
-       "named": false
-      },
-      {
-       "key": "towa bird vogue cover story",
-       "title": "TOWA BIRD Vogue Cover Story",
-       "video": {
-        "kind": "vimeo",
-        "id": "1201797058",
-        "page": "https://vimeo.com/1201797058?fl=pl&fe=sh",
-        "embed": "https://player.vimeo.com/video/1201797058",
-        "thumb": "https://i.vimeocdn.com/video/2169220901-5491fbcb5beb0780c6b42199d1c44821c6c5ccb7c2afbac0f9703593a0656e39-d_200x150?region=us",
-        "title": "TOWA BIRD Vogue Cover Story",
-        "width": 1920,
-        "height": 3413
-       },
-       "preview": null,
        "stills": [],
        "named": true
       },
@@ -423,7 +372,8 @@
         "thumb": "https://i.vimeocdn.com/video/1913169473-327d143008d9fb13c2936917f744986319299ea0fb6685ae0750aa4ee862c77f-d_200x150?region=us",
         "title": "About - Face (feat. Halsey) Campaign",
         "width": 1920,
-        "height": 1080
+        "height": 1080,
+        "duration": 60
        },
        "preview": {
         "kind": "gif",
@@ -447,7 +397,8 @@
         "thumb": "https://i.vimeocdn.com/video/1913112069-21a5dcee2a20e493fc55f7cec5093890df824ac9fc7b5ba1fea2a3f86b8ceb9e-d_200x150?region=us",
         "title": "Our Creative Nature (feat. Carmen Solomons)",
         "width": 1920,
-        "height": 1080
+        "height": 1080,
+        "duration": 31
        },
        "preview": {
         "kind": "gif",
@@ -471,7 +422,8 @@
         "thumb": "https://i.vimeocdn.com/video/2169223678-e2b5791e58b4bb2d5e94dc100f4e7aaaaac097a5b156c02f26ffdaf2a33f4f04-d_200x150?region=us",
         "title": "Gwen Stefani feat Blake Shelton “Purple Irises”",
         "width": 1920,
-        "height": 1080
+        "height": 1080,
+        "duration": 36
        },
        "preview": {
         "kind": "gif",
@@ -495,7 +447,8 @@
         "thumb": "https://i.vimeocdn.com/video/2169238950-bfdbcb513300dd3303cb16cb5ae6c2e7d00f156b8fbe65d09a95881c91c9614c-d_200x150?region=us",
         "title": "Urban Decay “Starstruck” Campagin",
         "width": 1920,
-        "height": 1080
+        "height": 1080,
+        "duration": 31
        },
        "preview": {
         "kind": "gif",
@@ -519,7 +472,8 @@
         "thumb": "https://i.vimeocdn.com/video/1118801754-9c424d99058ed264cfe3d2552bea8305ede5bf096c92b90ecc29ba7e0085906d-d_200x150?region=us",
         "title": "Kinsey Reel",
         "width": 1920,
-        "height": 1080
+        "height": 1080,
+        "duration": 75
        },
        "preview": null,
        "stills": [],
@@ -545,7 +499,8 @@
       "thumb": "https://i.vimeocdn.com/video/1913069088-2141c9ab7631cdc25bcb3da563c1d321418a532910d483da3ab3f47cbd66d1bf-d_200x150?region=us",
       "title": "Mesple Artist Profile",
       "width": 1920,
-      "height": 1080
+      "height": 1080,
+      "duration": 54
      },
      "preview": {
       "kind": "gif",
@@ -569,7 +524,8 @@
       "thumb": "https://i.vimeocdn.com/video/669730209-cb52466b8ab99c030142ee9744d814a478495e60c0a801d7397c82c0ad0056de-d_200x150?region=us",
       "title": "Railcar Fine Goods Artist Profile",
       "width": 1920,
-      "height": 1080
+      "height": 1080,
+      "duration": 84
      },
      "preview": {
       "kind": "gif",
@@ -593,7 +549,8 @@
       "thumb": "https://i.vimeocdn.com/video/1966553294-15f1a061fa5698ba1bc403b275dbd4c60cebb85f6ce51fc3bab7db323216812a-d_200x150?region=us",
       "title": "Cailin Russo Artist Profile",
       "width": 1920,
-      "height": 1080
+      "height": 1080,
+      "duration": 21
      },
      "preview": {
       "kind": "gif",
@@ -617,7 +574,8 @@
       "thumb": "https://i.vimeocdn.com/video/1683411614-ca3ee61473bd4acfc4f16ca6d88b3acad018e812d9829f0765ed0f3892e6ebaf-d_200x150?region=us",
       "title": "DIOR (feat. Rachael Ferris) Artist Profile",
       "width": 1920,
-      "height": 1080
+      "height": 1080,
+      "duration": 78
      },
      "preview": {
       "kind": "gif",
@@ -791,7 +749,8 @@
       "thumb": "https://i.vimeocdn.com/video/1913172829-fa3913914da500919951e79bc321f38be618976bfce6e6701521c05f1b3db423-d_200x150?region=us",
       "title": "Operation Rainbow Guatemala Documentary",
       "width": 1920,
-      "height": 1080
+      "height": 1080,
+      "duration": 360
      },
      "preview": {
       "kind": "gif",
@@ -1170,7 +1129,8 @@
         "thumb": "https://i.vimeocdn.com/video/1913069088-2141c9ab7631cdc25bcb3da563c1d321418a532910d483da3ab3f47cbd66d1bf-d_200x150?region=us",
         "title": "Mesple Artist Profile",
         "width": 1920,
-        "height": 1080
+        "height": 1080,
+        "duration": 54
        },
        "preview": {
         "kind": "gif",
@@ -1194,7 +1154,8 @@
         "thumb": "https://i.vimeocdn.com/video/669730209-cb52466b8ab99c030142ee9744d814a478495e60c0a801d7397c82c0ad0056de-d_200x150?region=us",
         "title": "Railcar Fine Goods Artist Profile",
         "width": 1920,
-        "height": 1080
+        "height": 1080,
+        "duration": 84
        },
        "preview": {
         "kind": "gif",
@@ -1218,7 +1179,8 @@
         "thumb": "https://i.vimeocdn.com/video/1966553294-15f1a061fa5698ba1bc403b275dbd4c60cebb85f6ce51fc3bab7db323216812a-d_200x150?region=us",
         "title": "Cailin Russo Artist Profile",
         "width": 1920,
-        "height": 1080
+        "height": 1080,
+        "duration": 21
        },
        "preview": {
         "kind": "gif",
@@ -1242,7 +1204,8 @@
         "thumb": "https://i.vimeocdn.com/video/1683411614-ca3ee61473bd4acfc4f16ca6d88b3acad018e812d9829f0765ed0f3892e6ebaf-d_200x150?region=us",
         "title": "DIOR (feat. Rachael Ferris) Artist Profile",
         "width": 1920,
-        "height": 1080
+        "height": 1080,
+        "duration": 78
        },
        "preview": {
         "kind": "gif",
@@ -1422,7 +1385,8 @@
         "thumb": "https://i.vimeocdn.com/video/1913172829-fa3913914da500919951e79bc321f38be618976bfce6e6701521c05f1b3db423-d_200x150?region=us",
         "title": "Operation Rainbow Guatemala Documentary",
         "width": 1920,
-        "height": 1080
+        "height": 1080,
+        "duration": 360
        },
        "preview": {
         "kind": "gif",
@@ -2917,7 +2881,8 @@
       "thumb": "https://i.vimeocdn.com/video/1339508395-c7adebcfe2c4db0e446a65439c013a26525c78297cdebbbd4d37a9aa02902fcb-d_200x150?region=us",
       "title": "Prada Holiday Campaign",
       "width": 1920,
-      "height": 1920
+      "height": 1920,
+      "duration": 10
      },
      "preview": {
       "kind": "gif",
@@ -2941,7 +2906,8 @@
       "thumb": "https://i.vimeocdn.com/video/1966552313-3e5923f98bcfabf71949aa45ce5eec941b9af81ce636b21584b3be2135278500-d_200x150?region=us",
       "title": "LAUFEY Hilton Honors TV Commercial",
       "width": 1920,
-      "height": 1080
+      "height": 1080,
+      "duration": 30
      },
      "preview": {
       "kind": "gif",
@@ -2974,7 +2940,8 @@
       "thumb": "https://i.vimeocdn.com/video/1913168840-6d7702133b07b87ffdafcfe0222d8156bd966290e8aa2ba7afc3e87af2b52bf9-d_200x150?region=us",
       "title": "Virginia Slims Commercial",
       "width": 1920,
-      "height": 1013
+      "height": 1013,
+      "duration": 60
      },
      "preview": {
       "kind": "gif",
@@ -2998,7 +2965,8 @@
       "thumb": "https://i.vimeocdn.com/video/2194947638-9b788c7a3498f4e381446a0e522c1f07e31436b6620f25a6cc3644f1db4236b3-d_200x150?region=us",
       "title": "Drip Drop Commercial",
       "width": 1920,
-      "height": 1080
+      "height": 1080,
+      "duration": 15
      },
      "preview": {
       "kind": "gif",
@@ -3067,7 +3035,8 @@
       "thumb": "https://i.vimeocdn.com/video/695226800-a6a0699127f7164c5f2ec07f18f0ae24234b49d97a00982c49ade1c5f7f7b9d9-d_200x150?region=us",
       "title": "The Super Troopers Adopt A Highway Commercial",
       "width": 1920,
-      "height": 1080
+      "height": 1080,
+      "duration": 71
      },
      "preview": {
       "kind": "gif",
@@ -3136,7 +3105,8 @@
       "thumb": "https://i.vimeocdn.com/video/2195415964-81b940c92f64c7f2a38d4c2db69be72cd09def04fa86e1e3e6541a0d299c15e9-d_200x150?region=us",
       "title": "PERCI CAMPAIGN",
       "width": 1920,
-      "height": 1080
+      "height": 1080,
+      "duration": 54
      },
      "preview": {
       "kind": "gif",
@@ -3243,7 +3213,8 @@
         "thumb": "https://i.vimeocdn.com/video/1339508395-c7adebcfe2c4db0e446a65439c013a26525c78297cdebbbd4d37a9aa02902fcb-d_200x150?region=us",
         "title": "Prada Holiday Campaign",
         "width": 1920,
-        "height": 1920
+        "height": 1920,
+        "duration": 10
        },
        "preview": {
         "kind": "gif",
@@ -3267,7 +3238,8 @@
         "thumb": "https://i.vimeocdn.com/video/1966552313-3e5923f98bcfabf71949aa45ce5eec941b9af81ce636b21584b3be2135278500-d_200x150?region=us",
         "title": "LAUFEY Hilton Honors TV Commercial",
         "width": 1920,
-        "height": 1080
+        "height": 1080,
+        "duration": 30
        },
        "preview": {
         "kind": "gif",
@@ -3300,7 +3272,8 @@
         "thumb": "https://i.vimeocdn.com/video/1913168840-6d7702133b07b87ffdafcfe0222d8156bd966290e8aa2ba7afc3e87af2b52bf9-d_200x150?region=us",
         "title": "Virginia Slims Commercial",
         "width": 1920,
-        "height": 1013
+        "height": 1013,
+        "duration": 60
        },
        "preview": {
         "kind": "gif",
@@ -3324,7 +3297,8 @@
         "thumb": "https://i.vimeocdn.com/video/2194947638-9b788c7a3498f4e381446a0e522c1f07e31436b6620f25a6cc3644f1db4236b3-d_200x150?region=us",
         "title": "Drip Drop Commercial",
         "width": 1920,
-        "height": 1080
+        "height": 1080,
+        "duration": 15
        },
        "preview": {
         "kind": "gif",
@@ -3393,7 +3367,8 @@
         "thumb": "https://i.vimeocdn.com/video/695226800-a6a0699127f7164c5f2ec07f18f0ae24234b49d97a00982c49ade1c5f7f7b9d9-d_200x150?region=us",
         "title": "The Super Troopers Adopt A Highway Commercial",
         "width": 1920,
-        "height": 1080
+        "height": 1080,
+        "duration": 71
        },
        "preview": {
         "kind": "gif",
@@ -3462,7 +3437,8 @@
         "thumb": "https://i.vimeocdn.com/video/2195415964-81b940c92f64c7f2a38d4c2db69be72cd09def04fa86e1e3e6541a0d299c15e9-d_200x150?region=us",
         "title": "PERCI CAMPAIGN",
         "width": 1920,
-        "height": 1080
+        "height": 1080,
+        "duration": 54
        },
        "preview": {
         "kind": "gif",
@@ -3572,7 +3548,8 @@
       "thumb": "https://i.vimeocdn.com/video/2194992426-f7472927026fa6a578717d406c9ebfc712d4814d4fcb750b1e77e3bcbb5101e7-d_200x150?region=us",
       "title": "Vogue Portugal Red Hot",
       "width": 1920,
-      "height": 1080
+      "height": 1080,
+      "duration": 51
      },
      "preview": {
       "kind": "gif",
@@ -3596,7 +3573,8 @@
       "thumb": "https://i.vimeocdn.com/video/1913170030-6650abb85bdf0d2dd2d8a3d3361ad30a2e6791e9188774f70a30d6d415c17949-d_200x150?region=us",
       "title": "Vogue Portugal Time",
       "width": 1920,
-      "height": 1013
+      "height": 1013,
+      "duration": 63
      },
      "preview": {
       "kind": "gif",
@@ -3635,7 +3613,8 @@
       "thumb": "https://i.vimeocdn.com/video/1902966659-bdc4bcc5222a2a85e1237064948571cf1dabca96c0f9b38ccef3d4d7a13125fb-d_200x150?region=us",
       "title": "Thrive Causemetics Campaign",
       "width": 1920,
-      "height": 1920
+      "height": 1920,
+      "duration": 14
      },
      "preview": {
       "kind": "gif",
@@ -3659,7 +3638,8 @@
       "thumb": "https://i.vimeocdn.com/video/1913166968-3f10e375a3a4ad0e4c12a2a417620c3dc9122fbfe1c64e13c12908e00df5acb4-d_200x150?region=us",
       "title": "MILANI Lipstain Campaign",
       "width": 1920,
-      "height": 1013
+      "height": 1013,
+      "duration": 16
      },
      "preview": {
       "kind": "gif",
@@ -3698,7 +3678,8 @@
       "thumb": "https://i.vimeocdn.com/video/2169238950-bfdbcb513300dd3303cb16cb5ae6c2e7d00f156b8fbe65d09a95881c91c9614c-d_200x150?region=us",
       "title": "Urban Decay “Starstruck” Campagin",
       "width": 1920,
-      "height": 1080
+      "height": 1080,
+      "duration": 31
      },
      "preview": {
       "kind": "gif",
@@ -3782,7 +3763,8 @@
       "thumb": "https://i.vimeocdn.com/video/1913169473-327d143008d9fb13c2936917f744986319299ea0fb6685ae0750aa4ee862c77f-d_200x150?region=us",
       "title": "About - Face (feat. Halsey) Campaign",
       "width": 1920,
-      "height": 1080
+      "height": 1080,
+      "duration": 60
      },
      "preview": {
       "kind": "gif",
@@ -3842,7 +3824,8 @@
         "thumb": "https://i.vimeocdn.com/video/2194992426-f7472927026fa6a578717d406c9ebfc712d4814d4fcb750b1e77e3bcbb5101e7-d_200x150?region=us",
         "title": "Vogue Portugal Red Hot",
         "width": 1920,
-        "height": 1080
+        "height": 1080,
+        "duration": 51
        },
        "preview": {
         "kind": "gif",
@@ -3866,7 +3849,8 @@
         "thumb": "https://i.vimeocdn.com/video/1913170030-6650abb85bdf0d2dd2d8a3d3361ad30a2e6791e9188774f70a30d6d415c17949-d_200x150?region=us",
         "title": "Vogue Portugal Time",
         "width": 1920,
-        "height": 1013
+        "height": 1013,
+        "duration": 63
        },
        "preview": {
         "kind": "gif",
@@ -3905,7 +3889,8 @@
         "thumb": "https://i.vimeocdn.com/video/1902966659-bdc4bcc5222a2a85e1237064948571cf1dabca96c0f9b38ccef3d4d7a13125fb-d_200x150?region=us",
         "title": "Thrive Causemetics Campaign",
         "width": 1920,
-        "height": 1920
+        "height": 1920,
+        "duration": 14
        },
        "preview": {
         "kind": "gif",
@@ -3929,7 +3914,8 @@
         "thumb": "https://i.vimeocdn.com/video/1913166968-3f10e375a3a4ad0e4c12a2a417620c3dc9122fbfe1c64e13c12908e00df5acb4-d_200x150?region=us",
         "title": "MILANI Lipstain Campaign",
         "width": 1920,
-        "height": 1013
+        "height": 1013,
+        "duration": 16
        },
        "preview": {
         "kind": "gif",
@@ -3968,7 +3954,8 @@
         "thumb": "https://i.vimeocdn.com/video/2169238950-bfdbcb513300dd3303cb16cb5ae6c2e7d00f156b8fbe65d09a95881c91c9614c-d_200x150?region=us",
         "title": "Urban Decay “Starstruck” Campagin",
         "width": 1920,
-        "height": 1080
+        "height": 1080,
+        "duration": 31
        },
        "preview": {
         "kind": "gif",
@@ -4052,7 +4039,8 @@
         "thumb": "https://i.vimeocdn.com/video/1913169473-327d143008d9fb13c2936917f744986319299ea0fb6685ae0750aa4ee862c77f-d_200x150?region=us",
         "title": "About - Face (feat. Halsey) Campaign",
         "width": 1920,
-        "height": 1080
+        "height": 1080,
+        "duration": 60
        },
        "preview": {
         "kind": "gif",

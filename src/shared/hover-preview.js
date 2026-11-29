@@ -26,7 +26,9 @@ export function placePreview({ x, y, w, h, vw, vh, gap = 28, margin = 16 }) {
   return { left: Math.round(left), top: Math.round(top), side };
 }
 
-export function createHoverPreview({ still, loop, ratio, label, dwell = 180 }) {
+// clearOf(row) may return an element (e.g. the row's play button) the preview must not cover:
+// the preview then starts to the right of it.
+export function createHoverPreview({ still, loop, ratio, label, dwell = 180, clearOf = null }) {
   const stillEl = el('img', { class: 'float-still', alt: '' });
   const loopEl = el('img', { class: 'float-loop', alt: '' });
   const labelEl = el('span', { class: 'float-label' });
@@ -108,7 +110,9 @@ export function createHoverPreview({ still, loop, ratio, label, dwell = 180 }) {
     const k = reduce ? 1 : 0.22;
     pos.x += (cursor.x - pos.x) * k;
     pos.y += (cursor.y - pos.y) * k;
-    const p = placePreview({ x: pos.x, y: pos.y, w: size.w, h: size.h, vw: innerWidth, vh: innerHeight });
+    const keep = row && clearOf ? clearOf(row)?.getBoundingClientRect() : null;
+    const x = keep ? Math.max(pos.x, keep.right) : pos.x;
+    const p = placePreview({ x, y: pos.y, w: size.w, h: size.h, vw: innerWidth, vh: innerHeight });
     root.style.transform = `translate3d(${p.left}px, ${p.top}px, 0)`;
     root.dataset.side = p.side;
     raf = visible || Math.abs(cursor.x - pos.x) > 0.5 ? requestAnimationFrame(tick) : 0;

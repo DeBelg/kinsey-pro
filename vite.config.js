@@ -1,5 +1,4 @@
 import { defineConfig } from 'vite';
-import { resolve } from 'node:path';
 
 // NOINDEX=1 (set in the Pages workflow): every page gets <meta name="robots" content="noindex">
 // and the build ships a robots.txt that disallows everything, so the redesign never competes
@@ -15,19 +14,10 @@ function noindex() {
   };
 }
 
+// One page: the Orbit design at the root (public/samples/orbit/ redirects old links).
 export default defineConfig({
   plugins: [noindex()],
-  build: {
-    target: 'es2022',
-    rollupOptions: {
-      input: {
-        index: resolve(__dirname, 'index.html'),
-        aura: resolve(__dirname, 'samples/aura/index.html'),
-        nebula: resolve(__dirname, 'samples/nebula/index.html'),
-        orbit: resolve(__dirname, 'samples/orbit/index.html'),
-      },
-    },
-  },
+  build: { target: 'es2022' },
   esbuild: { target: 'es2022' },
   test: { include: ['test/**/*.test.js'] },
 });

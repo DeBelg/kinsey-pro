@@ -126,7 +126,7 @@ function viewfinder() {
     if (!row) { card.classList.remove('on'); cur = null; return; }
     const p = cur = row._preview;
     num.textContent = row.querySelector('.ix-num')?.textContent || '';
-    kind.textContent = row.querySelector('.ix-kind')?.textContent || '';
+    kind.textContent = row.dataset.kind || '';
     title.textContent = p.title;
     card.querySelector('.vf-play').textContent = p.video ? 'Play' : 'View';
     card.classList.add('on');

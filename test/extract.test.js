@@ -1,6 +1,29 @@
 import { describe, it, expect } from 'vitest';
 import { parseState, resolveMedia, htmlToText, extractPage } from '../tools/extract-cargo.mjs';
-import { titleKey, prettyTitle, toProjects, toChapters } from '../tools/build-content.mjs';
+import { titleKey, prettyTitle, toProjects, toChapters, addDurations } from '../tools/build-content.mjs';
+
+describe('curation', () => {
+  const towa = { hash: 'T1', media: resolveMedia({ hash: 'T1', display_name: 'TOWA BIRD Vogue Cover Story', is_url: true, url_type: 'vimeo', url: 'https://vimeo.com/1201797058', url_id: '1201797058' }) };
+  const towaStill = { hash: 'T2', media: resolveMedia({ hash: 'T2', name: 'Vogue_Towa_IMG_0342.jpg', display_name: 'Vogue_Towa_IMG_0342.jpg', is_image: true, file_type: 'jpg' }) };
+  const amyl = { hash: 'A1', media: resolveMedia({ hash: 'A1', display_name: 'AMYL AND THE SNIFFERS Vogue Portugal Cover Story', is_url: true, url_type: 'vimeo', url: 'https://vimeo.com/1199818151', url_id: '1199818151' }) };
+  it('leaves out the Towa Bird Vogue cover (film and still) but keeps other Vogue work', () => {
+    const titles = toProjects([towa, towaStill, amyl]).map((p) => p.title);
+    expect(titles).toEqual(['AMYL AND THE SNIFFERS Vogue Portugal Cover Story']);
+  });
+  it('adds film lengths from Vimeo oEmbed and survives failures', async () => {
+    const sections = [{ projects: toProjects([amyl]), chapters: [{ projects: toProjects([amyl]) }] }];
+    const calls = [];
+    const fake = async (url) => { calls.push(url); return { ok: true, json: async () => ({ duration: 59 }) }; };
+    expect(await addDurations(sections, fake)).toBe(1);
+    expect(calls).toHaveLength(1); // one lookup per film id
+    expect(sections[0].projects[0].video.duration).toBe(59);
+    expect(sections[0].chapters[0].projects[0].video.duration).toBe(59);
+    const fresh = { ...amyl, media: { ...amyl.media, duration: undefined } };
+    const broken = [{ projects: toProjects([fresh]), chapters: [] }];
+    await addDurations(broken, async () => { throw new Error('offline'); });
+    expect(broken[0].projects[0].video.duration).toBeUndefined();
+  });
+});
 
 const vimeo = { hash: 'S1', display_name: 'LAUFEY Hilton Honors TV Commercial', is_url: true, url_type: 'vimeo', url: 'https://vimeo.com/1043362389?fl=tl', url_id: '1043362389', url_thumb: 'https://i.vimeocdn.com/x.jpg', width: 1920, height: 1080 };
 const gif = { hash: 'N2', name: 'LAUFEY-Hilton-Honors-TV-Commercial-high-7.gif', display_name: 'LAUFEY-Hilton-Honors-TV-Commercial-high-7.gif', is_image: true, file_type: 'gif', width: 739, height: 415 };

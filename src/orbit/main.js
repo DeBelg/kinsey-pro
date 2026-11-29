@@ -1,13 +1,13 @@
 // Sample 3 · Orbit: graphite black, mint / sky dust that joins into faint
 // constellations around the cursor, yellow aura. Films are an index list with a
 // floating preview that follows the cursor; photos sit in a calm grid.
-import '../../src/shared/base.css';
+import '../shared/base.css';
 import './style.css';
-import { space } from '../../src/shared/space.js';
-import { loadContent, card, el, openPlayer, openImage, stillFor, ratioOf } from '../../src/shared/media.js';
-import { createHoverPreview } from '../../src/shared/hover-preview.js';
-import { mobilePreview, modeSwitch } from '../../src/shared/mobile-preview.js';
-import { nav, about, cv, contact, section, chapters, reel, bySlug, scrollToHash } from '../../src/shared/site.js';
+import { space } from '../shared/space.js';
+import { loadContent, card, el, openPlayer, openImage, stillFor, ratioOf, clock } from '../shared/media.js';
+import { createHoverPreview } from '../shared/hover-preview.js';
+import { mobilePreview, modeSwitch } from '../shared/mobile-preview.js';
+import { nav, about, cv, contact, section, chapters, reel, bySlug, scrollToHash } from '../shared/site.js';
 
 space(document.querySelector('.space'), {
   stars: 260,
@@ -21,14 +21,25 @@ space(document.querySelector('.space'), {
 });
 
 const kindOf = (p) => (p.video ? (p.video.kind === 'youtube' ? 'Episode' : 'Film') : 'Loop');
+const labelOf = (p) => [kindOf(p), clock(p.video?.duration)].filter(Boolean).join(' · ');
 
 // Floating preview that trails the cursor over the index list (see src/shared/hover-preview.js).
 const preview = createHoverPreview({
   still: stillFor,
   loop: (p) => (p.preview?.kind === 'gif' ? p.preview.src : null),
   ratio: ratioOf,
-  label: kindOf,
+  label: labelOf,
+  clearOf: (row) => row.querySelector('.ix-play'), // never cover the play button
 });
+
+const PLAY = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.8v8.4L10.2 6z" fill="currentColor"/></svg>';
+
+// Always-visible play button right after the title: icon + length (films) or "View" (loops).
+function playChip(p) {
+  const chip = el('span', { class: `ix-play${p.video ? '' : ' is-view'}` }, [p.video ? clock(p.video.duration) || 'Play' : 'View']);
+  if (p.video) chip.insertAdjacentHTML('afterbegin', PLAY);
+  return chip;
+}
 
 let n = 0;
 function index(projects) {
@@ -37,11 +48,9 @@ function index(projects) {
   return el('div', {}, [
     named.length ? el('ol', { class: 'index' }, named.map((p) => {
       const num = String(++n).padStart(2, '0');
-      const row = el('li', { tabindex: 0 }, [
+      const row = el('li', { tabindex: 0, role: 'button', 'aria-label': `${p.video ? 'Play' : 'View'}: ${p.title}${p.video?.duration ? `, ${clock(p.video.duration)}` : ''}`, 'data-kind': labelOf(p) }, [
         el('span', { class: 'ix-num' }, num),
-        el('span', { class: 'ix-title' }, p.title),
-        el('span', { class: 'ix-kind' }, kindOf(p)),
-        el('span', { class: 'ix-go' }, p.video ? 'Play ↗' : 'View'),
+        el('span', { class: 'ix-title' }, [el('span', { class: 'ix-name' }, p.title), playChip(p)]),
         el('span', { class: 'ix-lens', 'aria-hidden': 'true' }),   // phone: ambient
         el('div', { class: 'ix-media', 'aria-hidden': 'true' }, [el('div', { class: 'ix-media-inner' })]),   // phone: unfold
       ]);

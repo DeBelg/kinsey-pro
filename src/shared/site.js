@@ -1,4 +1,4 @@
-// Shared page chrome for all samples: nav, about (bio), CV, contact.
+// Page chrome: nav, about (bio), CV, contact.
 import { el } from './media.js';
 import { CV } from './cv.js';
 
@@ -7,7 +7,7 @@ export const NAV = [
   ['commercial', 'Commercial'], ['beauty', 'Beauty'], ['about', 'About'], ['cv', 'CV'], ['contact', 'Contact'],
 ];
 
-export function nav({ samples = true } = {}) {
+export function nav({ samples = false } = {}) {
   return el('header', { class: 'site-nav' }, [
     el('a', { class: 'brand', href: '#top' }, 'Kinsey'),
     el('nav', {}, NAV.map(([id, label]) => el('a', { href: `#${id}` }, label))),
@@ -64,10 +64,15 @@ export function section(id, title, children, cls = '') {
 }
 
 // Render a section's chapters (story title + text + media) with a sample-specific media layout.
+// Intro = title (left column) + text split into real paragraphs (right column).
 export function chapters(sec, renderProjects) {
   return sec.chapters.map((ch) => el('div', { class: 'chapter' }, [
-    ch.title ? el('h3', {}, ch.title) : null,
-    ch.text ? el('p', {}, ch.text) : null,
+    ch.title || ch.text
+      ? el('div', { class: 'chapter-intro' }, [
+          el('h3', {}, ch.title || ''),
+          ch.text ? el('div', { class: 'chapter-text' }, ch.text.split(/\n+/).map((t) => t.trim()).filter(Boolean).map((t) => el('p', {}, t))) : null,
+        ])
+      : null,
     renderProjects(ch.projects),
   ]));
 }

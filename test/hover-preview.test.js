@@ -1,6 +1,17 @@
 import { describe, it, expect } from 'vitest';
 import { previewSize, placePreview } from '../src/shared/hover-preview.js';
-import { stillFor, vimeoThumb } from '../src/shared/media.js';
+import { stillFor, vimeoThumb, clock } from '../src/shared/media.js';
+
+describe('clock', () => {
+  it('formats film lengths for the play button', () => {
+    expect(clock(75)).toBe('1:15');
+    expect(clock(30)).toBe('0:30');
+    expect(clock(2664)).toBe('44:24');
+    expect(clock(3725)).toBe('1:02:05');
+    expect(clock(59.6)).toBe('1:00');
+    for (const bad of [0, -3, undefined, NaN]) expect(clock(bad)).toBe('');
+  });
+});
 
 const VW = 1440, VH = 900;
 
