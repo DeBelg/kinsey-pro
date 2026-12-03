@@ -25,9 +25,11 @@ export function loopAllowed(conn) {
   return !/^(slow-2g|2g|3g)$/.test(conn.effectiveType || '');
 }
 
+// mf 2026-12-03: "use format 3" = ambient is the site's phone preview; the others stay reachable via ?m=.
+export const DEFAULT_MODE = 'ambient';
 export function modeFrom(search) {
   const m = new URLSearchParams(search).get('m');
-  return MODES.includes(m) ? m : MODES[0];
+  return MODES.includes(m) ? m : DEFAULT_MODE;
 }
 
 const open = (p) => (p.video ? openPlayer(p) : openImage(p));

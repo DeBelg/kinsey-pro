@@ -20,7 +20,7 @@ export const CV = {
     ['Saint Laurent', 'Gaffer', '2014 – 2016', 'With Hedi Slimane.'],
     ['Prada', 'Cinematographer', '2021'],
     ['Skims', 'Lighting Director', '2020 – 2022'],
-    ['National Geographic', 'Camera Operator, Shark Week', '2021', 'One hour television special.'],
+    ['National Geographic', 'Camera Operator, SharkFest', '2021', 'One hour television special.'],
     ['Golden Voice', 'Cinematographer, Coachella', '2026', 'Commercial team.'],
     ['Google', 'Camera Operator, Winter Wonderlab', '2013'],
     ['Playboy', 'Advertising & Editorial Photographer', '2013 – 2014'],

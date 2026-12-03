@@ -1,5 +1,5 @@
 // Page chrome: nav, about (bio), CV, contact.
-import { el } from './media.js';
+import { el, openImage } from './media.js';
 import { CV } from './cv.js';
 
 export const NAV = [
@@ -15,16 +15,38 @@ export function nav({ samples = false } = {}) {
   ]);
 }
 
-// Bio text from kinsey.pro/bio, split into paragraphs; the first line is just the name.
+// Every story and the bio open the same way: the first sentence is the lede (bigger), the rest of that
+// paragraph follows as normal text. A short first line without a full stop ("Los Angeles, 2025–2026")
+// is a dateline, shown small above the lede.
+const ABBR = /\b(Dr|St|Mr|Mrs|Ms|Jr|Sr|vs|No)\.$/;
+export function splitLede(text = '') {
+  const paras = text.split(/\n+/).map((t) => t.trim()).filter(Boolean);
+  const meta = paras.length > 1 && paras[0].length <= 40 && !/[.!?]["”’)]?$/.test(paras[0]) ? paras.shift() : null;
+  const first = paras.shift() || '';
+  let cut = -1;
+  for (const m of first.matchAll(/[.!?]["”’)]?(?=\s+["“‘(]?[A-Z0-9])/g)) {
+    const end = m.index + m[0].length;
+    if (!ABBR.test(first.slice(0, end))) { cut = end; break; }
+  }
+  const lede = cut < 0 ? first : first.slice(0, cut);
+  const rest = cut < 0 ? '' : first.slice(cut).trim();
+  return { meta, lede, rest: [rest, ...paras].filter(Boolean) };
+}
+
+function storyText({ meta, lede, rest }) {
+  return [meta ? el('p', { class: 'dateline' }, meta) : null, lede ? el('p', { class: 'lede' }, lede) : null, ...rest.map((t) => el('p', {}, t))];
+}
+
+// Bio text, split into paragraphs; the first line is just the name.
 export function about(bioText) {
-  const paras = bioText.split(/\n\s*\n/).map((s) => s.trim()).filter((s) => s && s.toLowerCase() !== 'kinsey');
+  const text = bioText.split(/\n\s*\n/).map((s) => s.trim()).filter((s) => s && s.toLowerCase() !== 'kinsey').join('\n');
+  const portrait = el('img', { src: CV.portrait, alt: 'Kinsey on set holding a slate', loading: 'lazy', tabindex: 0, role: 'button' });
+  const enlarge = () => openImage({ named: false, preview: { kind: 'image', src: CV.portrait.replace(/\/w\/\d+\//, '/w/2000/') } });
+  portrait.addEventListener('click', enlarge);
+  portrait.addEventListener('keydown', (e) => e.key === 'Enter' && enlarge());
   return el('section', { id: 'about', class: 'about' }, [
-    el('div', { class: 'about-photo' }, [el('img', { src: CV.portrait, alt: 'Kinsey on set holding a slate', loading: 'lazy' })]),
-    el('div', { class: 'about-text' }, [
-      el('h2', { class: 'section-title' }, 'About'),
-      el('p', { class: 'lede' }, paras[0] || ''),
-      ...paras.slice(1).map((p) => el('p', {}, p)),
-    ]),
+    el('div', { class: 'about-photo' }, [portrait]),
+    el('div', { class: 'about-text' }, [el('h2', { class: 'section-title' }, 'About'), ...storyText(splitLede(text))]),
   ]);
 }
 
@@ -66,11 +88,11 @@ export function section(id, title, children, cls = '') {
 // Render a section's chapters (story title + text + media) with a sample-specific media layout.
 // Intro = title (left column) + text split into real paragraphs (right column).
 export function chapters(sec, renderProjects) {
-  return sec.chapters.map((ch) => el('div', { class: 'chapter' }, [
+  return sec.chapters.map((ch) => el('div', { class: `chapter${ch.phoneSwapLast ? ' swap-last-phone' : ''}` }, [
     ch.title || ch.text
       ? el('div', { class: 'chapter-intro' }, [
           el('h3', {}, ch.title || ''),
-          ch.text ? el('div', { class: 'chapter-text' }, ch.text.split(/\n+/).map((t) => t.trim()).filter(Boolean).map((t) => el('p', {}, t))) : null,
+          ch.text ? el('div', { class: 'chapter-text' }, storyText(splitLede(ch.text))) : null,
         ])
       : null,
     renderProjects(ch.projects),

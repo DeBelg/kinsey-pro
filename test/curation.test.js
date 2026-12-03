@@ -23,14 +23,16 @@ describe('curation rules', () => {
     expect(still.video).toBeNull(); // unnamed stills never get a film
   });
 
-  it('moves the trumpet player to the top of Portraits and the feet into the middle of Rainbow', () => {
+  it('moves the trumpet player to the top of the Room Series and the feet into the middle of Rainbow', () => {
     const sections = [
       { slug: 'portraits', chapters: [{ projects: [photo('a'), photo('b')] }, { projects: [photo('c'), photo('625a7475v1')] }] },
       { slug: 'documentary', chapters: [{ projects: [] }, { projects: ['6', 'r0040539', '8', '10', 's', '7', 'r1', '12', 'r2', '3'].map(photo) }] },
     ];
     applyMoves(sections, MOVES);
-    expect(sections[0].chapters[0].projects[0].key).toBe('625a7475v1');
-    expect(sections[0].chapters[1].projects.map((p) => p.key)).toEqual(['c']);
+    expect(sections[0].chapters[0].projects.map((p) => p.key)).toEqual(['a', 'b']);
+    expect(sections[0].chapters[1].projects.map((p) => p.key)).toEqual(['625a7475v1', 'c']);
+    applyMoves(sections, MOVES); // running it again (--curate) changes nothing
+    expect(sections[0].chapters[1].projects.map((p) => p.key)).toEqual(['625a7475v1', 'c']);
     const rainbow = sections[1].chapters[1].projects.map((p) => p.key);
     expect(rainbow.at(-1)).toBe('r2');
     expect(rainbow.indexOf('3')).toBe(4);

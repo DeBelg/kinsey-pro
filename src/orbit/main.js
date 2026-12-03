@@ -6,7 +6,7 @@ import './style.css';
 import { space } from '../shared/space.js';
 import { loadContent, card, el, openPlayer, openImage, stillFor, ratioOf, clock, loopFor, vimeoBackground } from '../shared/media.js';
 import { createHoverPreview } from '../shared/hover-preview.js';
-import { mobilePreview, modeSwitch } from '../shared/mobile-preview.js';
+import { mobilePreview } from '../shared/mobile-preview.js';
 import { nav, about, cv, contact, section, chapters, reel, bySlug, scrollToHash } from '../shared/site.js';
 
 space(document.querySelector('.space'), {
@@ -77,7 +77,6 @@ const r = reel(content);
 const selected = bySlug(content, 'main-scroll').projects.filter((p) => p !== r);
 
 const header = nav();
-header.append(modeSwitch());
 document.getElementById('app').append(
   header,
   el('main', { id: 'top' }, [
@@ -86,7 +85,7 @@ document.getElementById('app').append(
         el('h1', {}, ['Kinsey', el('small', {}, 'Cinematographer, Photographer, Lighting Director')]),
         el('dl', { class: 'hero-facts' }, [
           el('dt', {}, 'Based'), el('dd', {}, 'Berlin'),
-          el('dt', {}, 'Working'), el('dd', {}, 'Europe & worldwide'),
+          el('dt', {}, 'Working'), el('dd', {}, 'Europe & Worldwide'),
           el('dt', {}, 'Since'), el('dd', {}, '2005'),
           el('dt', {}, 'Clients'), el('dd', {}, 'Apple, Prada, Saint Laurent, Vogue, National Geographic'),
         ]),
@@ -104,5 +103,5 @@ document.getElementById('app').append(
   contact(),
 );
 scrollToHash();
-// Phone (≤ 820px): preview the project in focus while scrolling. ?m=viewfinder | unfold | ambient
+// Phone (≤ 820px): preview the project in focus while scrolling. Ambient (3) by default; ?m=viewfinder | unfold to compare.
 mobilePreview();

@@ -32,10 +32,10 @@ describe('loopAllowed', () => {
 });
 
 describe('modeFrom', () => {
-  it('reads ?m= and falls back to viewfinder', () => {
+  it('reads ?m= and falls back to ambient (format 3)', () => {
     expect(modeFrom('?m=unfold')).toBe('unfold');
-    expect(modeFrom('?m=ambient&x=1')).toBe('ambient');
-    expect(modeFrom('?m=nope')).toBe('viewfinder');
-    expect(modeFrom('')).toBe('viewfinder');
+    expect(modeFrom('?m=viewfinder&x=1')).toBe('viewfinder');
+    expect(modeFrom('?m=nope')).toBe('ambient');
+    expect(modeFrom('')).toBe('ambient');
   });
 });

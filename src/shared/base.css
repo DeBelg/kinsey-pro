@@ -88,11 +88,13 @@ main, .site-nav, .contact { position: relative; z-index: 2; }
 .contact-note { margin-top: 5rem; font-size: 0.72rem; color: color-mix(in srgb, var(--muted) 60%, transparent); }
 
 /* Lightbox */
+.lightbox[hidden] { display: none; }   /* display:grid below would otherwise beat [hidden]: an invisible layer over the page */
 .lightbox { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 4vh 4vw; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(14px); opacity: 0; transition: opacity 0.35s; }
 .lightbox.open { opacity: 1; }
 .lightbox-stage { width: min(1400px, 100%); display: grid; place-items: center; }
-.player { width: min(100%, calc(84vh * var(--r, 1.78))); max-height: 84vh; border-radius: var(--radius); overflow: hidden; background: #000; }
-.player iframe, .player video { width: 100%; height: 100%; border: 0; display: block; }
+.player { width: min(100%, calc(84vh * var(--r, 1.78))); max-height: 84vh; border-radius: var(--radius); overflow: hidden; background: #000; isolation: isolate; transform: translateZ(0); }
+/* color-scheme: normal = same as the Vimeo/YouTube page, so the browser doesn't paint an opaque white backdrop under it */
+.player iframe, .player video { width: 100%; height: 100%; border: 0; display: block; background: #000; color-scheme: normal; }
 .lightbox-img { max-height: 86vh; width: auto; border-radius: var(--radius); }
 .lightbox-caption { color: var(--muted); font-size: 0.85rem; margin: 1rem 0 0; text-align: center; display: flex; gap: 1.5rem; justify-content: center; }
 .lightbox-caption a { color: var(--accent); text-decoration: none; }
